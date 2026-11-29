@@ -1,0 +1,26 @@
+{
+  "provider": "provider-b",
+  "providerMatchId": "b-match-1001",
+  "items": [
+    {
+      "ballId": "b2",
+      "sequence": 77,
+      "revision": 1,
+      "innings": 1,
+      "over": 12,
+      "ball": 5,
+      "text": "Pushed into the gap for two.",
+      "occurredAt": "2026-10-22T14:03:11Z"
+    },
+    {
+      "ballId": "b1",
+      "sequence": 76,
+      "revision": 2,
+      "innings": 1,
+      "over": 12,
+      "ball": 4,
+      "text": "Driven to long-on for four, confirmed.",
+      "occurredAt": "2026-10-22T14:03:11Z"
+    }
+  ]
+}

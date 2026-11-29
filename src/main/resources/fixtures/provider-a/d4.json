@@ -1,0 +1,24 @@
+{
+  "provider": "provider-a",
+  "providerMatchId": "a-match-1001",
+  "deliveryId": "d4",
+  "occurredAt": "2026-10-22T14:03:04Z",
+  "snapshot": {
+    "sequence": 4,
+    "revision": 1,
+    "status": "live",
+    "innings": 1,
+    "runs": 10,
+    "wickets": 1,
+    "overs": "1.1"
+  },
+  "commentary": {
+    "ballId": "b4",
+    "sequence": 4,
+    "revision": 1,
+    "innings": 1,
+    "over": 1,
+    "ball": 1,
+    "text": "two runs"
+  }
+}

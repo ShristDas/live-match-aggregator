@@ -1,0 +1,16 @@
+{
+  "provider": "provider-b",
+  "providerMatchId": "b-match-1001",
+  "items": [
+    {
+      "ballId": "b1",
+      "sequence": 76,
+      "revision": 1,
+      "innings": 1,
+      "over": 12,
+      "ball": 4,
+      "text": "Driven to long-on for four.",
+      "occurredAt": "2026-10-22T14:03:11Z"
+    }
+  ]
+}
