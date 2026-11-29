@@ -1,0 +1,24 @@
+{
+  "provider": "provider-a",
+  "providerMatchId": "a-match-1001",
+  "deliveryId": "d2",
+  "occurredAt": "2026-10-22T14:03:02Z",
+  "snapshot": {
+    "sequence": 2,
+    "revision": 1,
+    "status": "live",
+    "innings": 1,
+    "runs": 4,
+    "wickets": 1,
+    "overs": "0.5"
+  },
+  "commentary": {
+    "ballId": "b2",
+    "sequence": 2,
+    "revision": 1,
+    "innings": 1,
+    "over": 0,
+    "ball": 5,
+    "text": "out"
+  }
+}

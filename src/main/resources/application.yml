@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: live-match-aggregator
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 3000
+      data-source-properties:
+        connectTimeout: 3
+        socketTimeout: 10
+        options: "-c statement_timeout=5000 -c lock_timeout=3000"
+  flyway:
+    enabled: true
+    clean-disabled: true
+  jdbc:
+    template:
+      query-timeout: 5s
+  jackson:
+    # Keep receipt digests compatible with the previous JSON serialization defaults.
+    use-jackson2-defaults: true
+    deserialization:
+      accept_float_as_int: false
+    mapper:
+      allow_coercion_of_scalars: false
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+provider-a:
+  webhook-path: /webhooks/provider-a
+
+provider-b:
+  poll:
+    match-id: ${PROVIDER_B_POLL_MATCH_ID:}
+    fixed-delay: ${PROVIDER_B_POLL_FIXED_DELAY:5s}
+    request-timeout: ${PROVIDER_B_POLL_REQUEST_TIMEOUT:2s}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

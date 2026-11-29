@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/aggregator}
+    username: ${DATABASE_USERNAME:aggregator}
+    password: ${DATABASE_PASSWORD:aggregator}
+
+provider-b:
+  poll:
+    # Polling tests trigger each cycle explicitly.
+    fixed-delay: 1h

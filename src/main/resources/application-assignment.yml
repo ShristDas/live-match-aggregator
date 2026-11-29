@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/aggregator}
+    username: ${DATABASE_USERNAME:aggregator}
+    password: ${DATABASE_PASSWORD:aggregator}
+
+provider-a:
+  webhook-url: "http://localhost:${server.port}${server.servlet.context-path:}${provider-a.webhook-path}"
+
+provider-b:
+  poll:
+    base-url: ${PROVIDER_B_POLL_BASE_URL:http://127.0.0.1:8082}
+    match-id: ${PROVIDER_B_POLL_MATCH_ID:b-match-1001}

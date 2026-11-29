@@ -1,0 +1,96 @@
+x-application: &application
+  image: live-match-aggregator:local
+  pull_policy: never
+  build:
+    context: .
+    target: runtime
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: aggregator
+      POSTGRES_USER: aggregator
+      POSTGRES_PASSWORD: aggregator
+    volumes:
+      - match-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "aggregator", "-d", "aggregator"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  tests:
+    image: live-match-aggregator-tests:local
+    pull_policy: never
+    profiles: ["test"]
+    build:
+      context: .
+      target: tests
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/aggregator
+  provider-b:
+    <<: *application
+    entrypoint: ["java", "-cp", "/app/classes", "com.fancode.aggregator.assignment.mock.ProviderBMock"]
+    command: []
+    environment:
+      PROVIDER_B_BIND_HOST: 0.0.0.0
+    volumes:
+      - ./src/main/resources/fixtures/provider-b:/app/src/main/resources/fixtures/provider-b:ro
+    ports:
+      - "127.0.0.1:8082:8082"
+  aggregator:
+    <<: *application
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: assignment
+      DATABASE_URL: jdbc:postgresql://db:5432/aggregator
+      PROVIDER_B_POLL_BASE_URL: http://provider-b:8082
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/8080
+          printf 'GET /actuator/health HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3
+          read -r status <&3
+          [[ "$$status" == *' 200 '* ]]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  provider-a:
+    <<: *application
+    profiles: ["demo"]
+    depends_on:
+      aggregator:
+        condition: service_healthy
+    volumes:
+      - ./src/main/resources/fixtures/provider-a:/app/src/main/resources/fixtures/provider-a:ro
+    entrypoint: ["java", "-Dprovider-a.webhook-url=http://aggregator:8080/webhooks/provider-a", "-Dloader.main=com.fancode.aggregator.assignment.mock.ProviderAMock", "-cp", "/app/aggregator.jar", "org.springframework.boot.loader.launch.PropertiesLauncher"]
+    command: ["full-timeline"]
+  provider-simulation:
+    <<: *application
+    profiles: ["demo"]
+    depends_on:
+      aggregator:
+        condition: service_healthy
+    entrypoint: ["java", "-Dprovider-a.webhook-url=http://aggregator:8080/webhooks/provider-a", "-Dloader.main=com.fancode.aggregator.assignment.mock.ProviderSimulation", "-cp", "/app/aggregator.jar", "org.springframework.boot.loader.launch.PropertiesLauncher"]
+    command: []
+    environment:
+      PROVIDER_B_BIND_HOST: 0.0.0.0
+    volumes:
+      - ./src/main/resources/fixtures/provider-a:/app/src/main/resources/fixtures/provider-a:ro
+      - ./src/main/resources/fixtures/provider-b:/app/src/main/resources/fixtures/provider-b:ro
+    networks:
+      default:
+        aliases: [provider-b]
+
+volumes:
+  match-data:

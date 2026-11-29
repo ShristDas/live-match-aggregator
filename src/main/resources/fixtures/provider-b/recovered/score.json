@@ -1,0 +1,14 @@
+{
+  "provider": "provider-b",
+  "providerMatchId": "b-match-1001",
+  "snapshot": {
+    "sequence": 17,
+    "revision": 1,
+    "status": "live",
+    "innings": 1,
+    "runs": 100,
+    "wickets": 2,
+    "overs": "13.0",
+    "asOf": "2026-10-22T14:06:11Z"
+  }
+}
